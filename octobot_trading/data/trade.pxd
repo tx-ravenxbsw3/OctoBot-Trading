@@ -33,8 +33,8 @@ cdef class Trade:
     cdef public object order_type # TraderOrderType
     cdef public object exchange
 
-    cdef public int filled_time
-    cdef public int creation_time
+    cdef public float filled_time
+    cdef public float creation_time
 
     cdef public dict fee
 
