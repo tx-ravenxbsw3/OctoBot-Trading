@@ -54,6 +54,7 @@ config = {
         "risk": 0.5
     },
     CONFIG_TIME_FRAME: {
+        TimeFrames.ONE_MINUTE,
         TimeFrames.ONE_HOUR
     }
 }
