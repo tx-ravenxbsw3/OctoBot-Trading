@@ -20,3 +20,10 @@ from octobot_trading.util.initializable cimport Initializable
 
 cdef class OrderBookManager(Initializable):
     cdef object logger
+
+    cdef public list bids
+    cdef public list asks
+
+    cpdef void reset_order_book(self)
+    cpdef void order_book_update(self, list asks, list bids)
+    cpdef void order_book_delta_update(self, list asks, list bids)

@@ -23,5 +23,20 @@ class OrderBookManager(Initializable):
         super().__init__()
         self.logger = get_logger(self.__class__.__name__)
 
+        self.bids = []
+        self.asks = []
+
     async def initialize_impl(self):
+        self.reset_order_book()
+
+    def reset_order_book(self):
+        self.bids = []
+        self.asks = []
+
+    def order_book_update(self, asks, bids):
+        self.asks = asks
+        self.bids = bids
+        self.logger.info(f"ASKS = {asks} / BIDS = {bids}")
+
+    def order_book_delta_update(self, asks, bids):
         pass
