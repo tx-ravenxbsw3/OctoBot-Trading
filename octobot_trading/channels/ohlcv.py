@@ -78,4 +78,4 @@ class OHLCVConsumer(Consumer):
 class OHLCVChannel(ExchangeChannel):
     def new_consumer(self, callback: CONSUMER_CALLBACK_TYPE, size: int = 0, symbol: str = CHANNEL_WILDCARD,
                      time_frame=None):
-        self._add_new_consumer_and_run(OHLCVConsumer(callback, size=size), symbol=symbol, time_frame=time_frame)
+        self._add_new_consumer_and_run(OHLCVConsumer(callback, size=size), symbol=symbol, with_time_frame=True)
