@@ -14,9 +14,18 @@
 #
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
+from octobot_trading.data.trade cimport Trade
 from octobot_trading.util.initializable cimport Initializable
 
 
 cdef class TradesManager(Initializable):
     cdef object logger
 
+    cdef public object trades
+
+    cdef void _check_trades_size(self)
+    cdef void _reset_trades(self)
+
+    cpdef list add_new_trades(self, list trades)
+    cpdef list add_trade(self, dict trade)
+    cpdef void add_trade_instance(self, Trade trade)

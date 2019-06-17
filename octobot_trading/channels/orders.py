@@ -16,12 +16,18 @@
 from asyncio import CancelledError, Queue
 
 from octobot_channels import CHANNEL_WILDCARD, CONSUMER_CALLBACK_TYPE
+from octobot_commons.logging.logging_util import get_logger
+
 from octobot_trading.channels.exchange_channel import ExchangeChannel
 from octobot_channels.consumer import Consumer
 from octobot_channels.producer import Producer
 
 
 class OrdersProducer(Producer):
+    def __init__(self, channel):
+        self.logger = get_logger(self.__class__.__name__)
+        super().__init__(channel)
+
     async def push(self, symbol, order):
         await self.perform(symbol, order)
 
@@ -39,7 +45,7 @@ class OrdersProducer(Producer):
 
     async def send(self, symbol, order, is_wildcard=False):
         for consumer in self.channel.get_consumers(symbol=CHANNEL_WILDCARD if is_wildcard else symbol):
-            consumer.queue.put({
+            await consumer.queue.put({
                 "symbol": symbol,
                 "order": order
             })
