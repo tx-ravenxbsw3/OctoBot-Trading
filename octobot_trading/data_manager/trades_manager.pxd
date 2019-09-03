@@ -20,8 +20,12 @@ from octobot_trading.util.initializable cimport Initializable
 
 cdef class TradesManager(Initializable):
     cdef object logger
+    cdef object exchange_manager
+    cdef object trader
 
     cdef public object trades
+
+    cdef dict config
 
     cdef public bint trades_initialized
 
