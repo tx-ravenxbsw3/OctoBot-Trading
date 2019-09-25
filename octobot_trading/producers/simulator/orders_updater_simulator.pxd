@@ -19,7 +19,7 @@ from octobot_trading.producers.orders_updater cimport OpenOrdersUpdater
 
 
 cdef class OpenOrdersUpdaterSimulator(OpenOrdersUpdater):
-    cdef object exchange_personal_data
+    cdef public object exchange_manager
 
 cdef class CloseOrdersUpdaterSimulator(CloseOrdersUpdater):
     pass
