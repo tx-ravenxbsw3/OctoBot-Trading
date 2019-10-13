@@ -22,6 +22,7 @@ from .ohlcv import *
 from .order_book import *
 from .orders import *
 from .positions import *
+from .price import *
 from .recent_trade import *
 from .ticker import *
 from .trades import *
