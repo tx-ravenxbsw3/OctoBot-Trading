@@ -15,7 +15,16 @@
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
 from octobot_trading.channels.exchange_channel cimport ExchangeChannelInternalConsumer
-
+from octobot_trading.exchanges.exchange_manager cimport ExchangeManager
 
 cdef class AbstractTradingModeConsumer(ExchangeChannelInternalConsumer):
-    pass
+    cdef object _logger
+
+    cdef public object trading_mode
+
+    cdef public ExchangeManager exchange_manager
+
+    @staticmethod
+    cdef check_factor(min_val, max_val, factor)
+
+    cpdef int get_number_of_traded_assets(self)
