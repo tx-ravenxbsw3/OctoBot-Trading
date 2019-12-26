@@ -13,23 +13,6 @@
 #
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
-from octobot_trading.enums import TraderOrderType
-from octobot_trading.orders.buy_limit_order import BuyLimitOrder
-from octobot_trading.orders.buy_market_order import BuyMarketOrder
-from octobot_trading.orders.sell_limit_order import SellLimitOrder
-from octobot_trading.orders.sell_market_order import SellMarketOrder
-from octobot_trading.orders.stop_loss_limit_order import StopLossLimitOrder
-from octobot_trading.orders.stop_loss_order import StopLossOrder
-from octobot_trading.orders.trailing_stop_order import TrailingStopOrder
-
-
-class OrderConstants:
-    TraderOrderTypeClasses = {
-        TraderOrderType.BUY_MARKET: BuyMarketOrder,
-        TraderOrderType.BUY_LIMIT: BuyLimitOrder,
-        TraderOrderType.TRAILING_STOP: TrailingStopOrder,
-        TraderOrderType.STOP_LOSS: StopLossOrder,
-        TraderOrderType.STOP_LOSS_LIMIT: StopLossLimitOrder,
-        TraderOrderType.SELL_MARKET: SellMarketOrder,
-        TraderOrderType.SELL_LIMIT: SellLimitOrder,
-    }
+from octobot_trading.orders.order_factory import *
+from octobot_trading.orders.order_util import *
+from octobot_trading.orders.order_adapter import *
