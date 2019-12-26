@@ -15,5 +15,5 @@
 #  License along with this library.
 
 
-def get_portfolio(exchange_manager):
+def get_portfolio(exchange_manager) -> dict:
     return exchange_manager.exchange_personal_data.portfolio_manager.portfolio.portfolio
