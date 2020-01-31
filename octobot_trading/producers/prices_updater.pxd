@@ -15,8 +15,7 @@
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
 
-from octobot_trading.channels.trades cimport TradesProducer
-from octobot_trading.exchanges.data.exchange_symbol_data cimport ExchangeSymbolData
+from octobot_trading.channels.price cimport MarkPriceProducer
 
-cdef class TradesUpdater(TradesProducer):
+cdef class MarkPriceUpdater(MarkPriceProducer):
     pass
