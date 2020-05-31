@@ -13,11 +13,9 @@
 #
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
-import asyncio
-from asyncio import wait_for
 
 from octobot_trading.data.order import Order
-from octobot_trading.enums import TradeOrderSide, OrderStatus, ExchangeConstantsMarketPropertyColumns
+from octobot_trading.enums import ExchangeConstantsMarketPropertyColumns
 
 
 class MarketOrder(Order):
@@ -30,10 +28,8 @@ class MarketOrder(Order):
     async def on_fill(self):
         await super().on_fill()
         self.taker_or_maker = ExchangeConstantsMarketPropertyColumns.TAKER.value
-        self.status = OrderStatus.FILLED
         self.origin_price = self.created_last_price
         self.filled_price = self.created_last_price
         self.filled_quantity = self.origin_quantity
         self.total_cost = self.filled_price * self.filled_quantity
         self.fee = self.get_computed_fee()
-        self.executed_time = self.generate_executed_time()
