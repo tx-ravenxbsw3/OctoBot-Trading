@@ -24,4 +24,4 @@ cdef class OrderState(Initializable):
     cpdef bint is_pending(self)
     cpdef bint is_filled(self)
     cpdef bint is_closed(self)
-    cpdef bint is_cancelled(self)
+    cpdef bint is_canceled(self)
