@@ -23,13 +23,9 @@ class OpenOrderState(OrderState):
         self.state = OrderStates.OPEN if is_from_exchange_data or self.order.is_simulated else OrderStates.OPENING
 
     async def on_order_refresh_successful(self):
-        pass
-
-    async def synchronize(self) -> None:
         """
-        TODO Should ask exchange if the order is properly created and still OrderStatus.OPEN
+        TODO Verify the order is properly created and still OrderStatus.OPEN
         """
-        await self._synchronize_order_with_exchange()
 
     async def terminate(self):
         # Should be replaced by a FillOrderState or a CancelOrderState
