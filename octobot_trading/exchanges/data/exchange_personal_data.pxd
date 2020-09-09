@@ -14,11 +14,11 @@
 #
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
-from octobot_trading.data.order cimport Order
-from octobot_trading.data_manager.orders_manager cimport OrdersManager
-from octobot_trading.data_manager.portfolio_manager cimport PortfolioManager
-from octobot_trading.data_manager.positions_manager cimport PositionsManager
-from octobot_trading.data_manager.trades_manager cimport TradesManager
+from octobot_trading.orders.order cimport Order
+from octobot_trading.orders.orders_manager cimport OrdersManager
+from octobot_trading.portfolios.portfolio_manager cimport PortfolioManager
+from octobot_trading.positions.positions_manager cimport PositionsManager
+from octobot_trading.trades.trades_manager cimport TradesManager
 from octobot_trading.exchanges.exchange_manager cimport ExchangeManager
 from octobot_trading.traders.trader cimport Trader
 from octobot_trading.util.initializable cimport Initializable
