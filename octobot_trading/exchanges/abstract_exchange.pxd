@@ -34,3 +34,8 @@ cdef class AbstractExchange(Initializable):
 
     cpdef double get_exchange_current_time(self)
     cpdef str get_name(cls)
+    cpdef object uniformize_candles_if_necessary(self, object candle_or_candles)
+    cpdef object get_uniformized_timestamp(self, object candle_or_candles)
+
+    cdef object _uniformize_candles_timestamps(self, list candles)
+    cdef void _uniformize_candle_timestamps(self, list candle)
