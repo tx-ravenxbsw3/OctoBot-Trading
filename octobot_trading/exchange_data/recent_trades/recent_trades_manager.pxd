@@ -16,7 +16,7 @@
 #  License along with this library.
 from octobot_trading.util.initializable cimport Initializable
 
-cdef class RecentTradesManager(Initializable):
+cdef class RecentTradesManager(util.Initializable):
     cdef object logger
 
     cdef public object recent_trades
