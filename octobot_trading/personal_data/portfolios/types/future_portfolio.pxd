@@ -17,4 +17,11 @@
 cimport octobot_trading.personal_data.portfolios.portfolio as portfolio_class
 
 cdef class FuturePortfolio(portfolio_class.Portfolio):
-    pass
+    cdef void _update_portfolio_from_future_order(self,
+                                              object order,
+                                              double order_quantity,
+                                              double order_price,
+                                              bint subtract_fees=*,
+                                              bint inverse_calculation=*,
+                                              bint update_available=*,
+                                              bint update_total=*)
