@@ -19,6 +19,9 @@ cimport octobot_trading.exchanges.abstract_websocket_exchange as abstract_websoc
 cdef class CryptofeedWebsocketConnector(abstract_websocket.AbstractWebsocketExchange):
     cdef public dict callback_by_feed
 
+    cpdef str get_pair_from_exchange(self, str pair)
+    cpdef str get_exchange_pair(self, str pair)
+
     cdef void start(self)
-    cdef void subscribe(self)
+    cdef void subscribe_feeds(self)
     cdef void subscribe_candle_feed(self, list exchange_symbols)
