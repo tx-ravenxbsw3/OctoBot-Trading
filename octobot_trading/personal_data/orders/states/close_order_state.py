@@ -59,6 +59,6 @@ class CloseOrderState(order_state.OrderState):
             self.get_logger().exception(e, True, f"Fail to execute close state termination : {e}.")
             raise
 
-    async def _synchronize_order_with_exchange(self, force_synchronization=False):
+    async def _synchronize_with_exchange(self, force_synchronization=False):
         # Nothing to synchronize
         pass
