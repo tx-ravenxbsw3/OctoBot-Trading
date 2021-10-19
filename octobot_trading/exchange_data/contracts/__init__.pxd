@@ -14,11 +14,17 @@
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
 
+from octobot_trading.exchange_data.contracts cimport margin_contract
+from octobot_trading.exchange_data.contracts.margin_contract cimport (
+    MarginContract,
+)
+
 from octobot_trading.exchange_data.contracts cimport future_contract
 from octobot_trading.exchange_data.contracts.future_contract cimport (
     FutureContract,
 )
 
 __all__ = [
+    "MarginContract",
     "FutureContract",
 ]
