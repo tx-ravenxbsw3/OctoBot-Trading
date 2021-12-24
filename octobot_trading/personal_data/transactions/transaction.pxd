@@ -20,7 +20,6 @@ cdef class Transaction:
     cdef public str exchange_name
     cdef public str symbol
     cdef public str currency
-    cdef public str market
 
     cdef public object logger
     cdef public object transaction_type
