@@ -16,8 +16,8 @@
 #  License along with this library.
 
 cdef class HistoricalAssetValue:
-    cdef double _timestamp
-    cdef dict _value_by_currency
+    cdef readonly double _timestamp
+    cdef readonly dict _value_by_currency
 
     cpdef object get(self, str currency)
     cpdef void set(self, str currency, object value)

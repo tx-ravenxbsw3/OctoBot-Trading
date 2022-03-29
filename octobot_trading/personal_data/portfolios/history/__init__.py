@@ -14,6 +14,11 @@
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
 
+from octobot_trading.personal_data.portfolios.history import historical_asset_value_factory
+from octobot_trading.personal_data.portfolios.history.historical_asset_value_factory import (
+    create_historical_asset_value_from_dict,
+)
+
 from octobot_trading.personal_data.portfolios.history import historical_asset_value
 from octobot_trading.personal_data.portfolios.history.historical_asset_value import (
     HistoricalAssetValue,
@@ -25,6 +30,7 @@ from octobot_trading.personal_data.portfolios.history.historical_portfolio_value
 )
 
 __all__ = [
+    "create_historical_asset_value_from_dict",
     "HistoricalAssetValue",
     "HistoricalPortfolioValueManager",
 ]
