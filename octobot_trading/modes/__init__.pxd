@@ -24,6 +24,11 @@ from octobot_trading.modes.channel cimport (
     AbstractTradingModeProducer,
 )
 
+from octobot_trading.modes cimport modes_util
+from octobot_trading.modes.modes_util cimport (
+    get_required_candles_count,
+)
+
 __all__ = [
     "ModeChannelConsumer",
     "ModeChannelProducer",
@@ -31,4 +36,5 @@ __all__ = [
     "AbstractTradingModeProducer",
     "AbstractTradingModeConsumer",
     "check_factor",
+    "get_required_candles_count",
 ]
