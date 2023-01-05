@@ -17,8 +17,9 @@
 cimport octobot_backtesting.backtesting as backtesting
 cimport octobot_trading.exchanges.abstract_exchange as abstract_exchange
 
-cdef class ExchangeSimulator(abstract_exchange.AbstractExchange):
+cdef class ExchangeSimulatorConnector(abstract_exchange.AbstractExchange):
     cdef public backtesting.Backtesting backtesting
+    cdef public object adapter
 
     cdef public list exchange_importers
 
@@ -26,6 +27,7 @@ cdef class ExchangeSimulator(abstract_exchange.AbstractExchange):
 
     cdef public bint is_authenticated
 
+    cpdef object get_adapter_class(self, object adapter_class)
     cpdef str get_pair_cryptocurrency(self, str pair)
     cpdef list get_available_time_frames(self)
     cpdef list get_backtesting_data_files(self)
