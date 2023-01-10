@@ -27,9 +27,6 @@ class PendingCreationOrderState(order_state.OrderState):
         """
         :return: True if the Order is created
         """
-        if self.order.is_waiting_for_chained_trigger:
-            # order is to be triggered as chained order: not created
-            return False
         # order is created on exchange but not open yet
         return True
 
