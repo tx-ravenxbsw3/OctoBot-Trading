@@ -19,8 +19,7 @@ from octobot_commons.enums import TimeFrames, PriceIndexes
 from octobot_trading.enums import ExchangeConstantsMarketStatusColumns as Ecmsc, \
     ExchangeConstantsOrderBookInfoColumns as Ecobic, ExchangeConstantsOrderColumns as Ecoc, \
     ExchangeConstantsTickersColumns as Ectc
-import octobot_trading.enums as trading_enums
-from tests_additional.real_exchanges.real_exchange_tester import RealExchangeTester
+from tests_additional.real_exchanges.real_futures_exchange_tester import RealFuturesExchangeTester
 # required to catch async loop context exceptions
 from tests import event_loop
 
@@ -28,9 +27,8 @@ from tests import event_loop
 pytestmark = pytest.mark.asyncio
 
 
-class TestBybitRealExchangeTester(RealExchangeTester):
+class TestBybitRealExchangeTester(RealFuturesExchangeTester):
     EXCHANGE_NAME = "bybit"
-    EXCHANGE_TYPE = trading_enums.ExchangeTypes.FUTURE.value
     SYMBOL = "BTC/USDT:USDT"
     SYMBOL_2 = "ETH/USD:ETH"
     SYMBOL_3 = "XRP/USD:XRP"
@@ -141,6 +139,14 @@ class TestBybitRealExchangeTester(RealExchangeTester):
         for symbol, ticker in tickers.items():
             self._check_ticker(ticker, symbol)
 
+    async def test_get_funding_rate(self):
+        funding_rate, ticker_funding_rate = await self.get_funding_rate()
+        # patch FUNDING_RATE and LAST_FUNDING_TIME in tentacle
+        self._check_funding_rate(funding_rate, has_rate=False, has_last_time=False)
+        # missing PREDICTED_FUNDING_RATE, find order info in info (exchange tentacle)
+        self._check_funding_rate(ticker_funding_rate, has_rate=False, has_last_time=False,
+                                 has_next_rate=False, has_next_time=False)
+
     @staticmethod
     def _check_ticker(ticker, symbol, check_content=False):
         assert ticker[Ectc.SYMBOL.value] == symbol
@@ -169,4 +175,4 @@ class TestBybitRealExchangeTester(RealExchangeTester):
             assert ticker[Ectc.PREVIOUS_CLOSE.value] is None
             assert ticker[Ectc.BASE_VOLUME.value]
             assert ticker[Ectc.TIMESTAMP.value] is None  # will trigger an 'Ignored incomplete ticker'
-            RealExchangeTester.check_ticker_typing(ticker, check_timestamp=False)
+            RealFuturesExchangeTester.check_ticker_typing(ticker, check_timestamp=False)
