@@ -21,4 +21,4 @@ def get_group_type(group_type_str: str):
     for group_type in tentacles_management.get_all_classes_from_parent(order_group.OrderGroup):
         if group_type_str == group_type.__name__:
             return group_type
-    return KeyError(group_type_str)
+    raise KeyError(group_type_str)
