@@ -14,10 +14,11 @@
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
 import ccxt.async_support
+import octobot_trading.exchanges.util as util
 import octobot_trading.exchanges.connectors.ccxt.ccxt_client_util as ccxt_client_util
 
 
-def parse_markets(exchange_name, forced_markets: list) -> dict:
+def parse_markets(exchange_name, forced_markets: list[util.SymbolDetails]) -> dict:
     client = getattr(ccxt.async_support, exchange_name)()
     ccxt_client_util.set_markets_from_forced_markets(client, forced_markets)
     return client.markets
